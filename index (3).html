@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101010">
+<meta name="description" content="Explore rice bowls, platters and delicious favourites at Unique Flavours, Mirpur 1.">
+<title>Unique Flavours | Mirpur 1</title>
+<style>
+:root{--bg:#0c0d0f;--panel:#17191d;--panel2:#202329;--orange:#ff7a1a;--gold:#ffb15c;--text:#fff;--muted:#b7bbc3;--line:#30343b}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+a{color:inherit;text-decoration:none}
+header{position:sticky;top:0;z-index:20;background:rgba(12,13,15,.92);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{max-width:1180px;margin:auto;padding:14px 22px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{font-weight:900;letter-spacing:1.2px;font-size:19px}.brand span{color:var(--orange)}
+nav{display:flex;gap:24px;color:#ddd;font-size:14px}
+nav a:hover{color:var(--gold)}
+.hero{max-width:1180px;margin:auto;padding:72px 22px 54px;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:42px}
+.eyebrow{color:var(--gold);font-size:12px;font-weight:800;letter-spacing:3px;text-transform:uppercase}
+h1{font-size:clamp(42px,6vw,72px);line-height:1.04;margin:16px 0 20px;letter-spacing:-2px}
+h1 span{color:var(--orange)}
+.hero p{color:var(--muted);max-width:540px;font-size:17px}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:13px 20px;border-radius:999px;font-weight:800;font-size:14px;background:var(--orange);color:#17100a;transition:.2s}
+.btn:hover{transform:translateY(-2px);filter:brightness(1.08)}
+.btn.secondary{background:transparent;border:1px solid #555;color:white}
+.hero-photo{position:relative;min-height:390px;border-radius:28px;overflow:hidden;background:#222}
+.hero-photo img{width:100%;height:100%;min-height:390px;object-fit:cover;display:block}
+.photo-tag{position:absolute;bottom:18px;left:18px;background:rgba(0,0,0,.75);padding:10px 15px;border-radius:14px;font-size:12px;font-weight:800;backdrop-filter:blur(8px)}
+.section{max-width:1180px;margin:auto;padding:52px 22px}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:24px}
+h2{font-size:clamp(28px,4vw,42px);line-height:1.15}
+.section-head p{color:var(--muted);max-width:480px;font-size:14px}
+.filters{display:flex;gap:9px;flex-wrap:wrap;margin:20px 0 26px}
+.filter{border:1px solid var(--line);background:var(--panel);color:#ddd;border-radius:999px;padding:9px 16px;font-weight:700;cursor:pointer}
+.filter.active,.filter:hover{background:var(--orange);border-color:var(--orange);color:#17100a}
+.menu-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:20px;overflow:hidden;transition:.25s}
+.card:hover{transform:translateY(-5px);border-color:#a64e1c;box-shadow:0 16px 36px #0006}
+.card img{width:100%;height:190px;object-fit:cover;display:block;background:#292929}
+.card-body{padding:16px}
+.card h3{font-size:16px;line-height:1.3;margin-bottom:7px}
+.card p{font-size:12px;color:var(--muted);min-height:38px}
+.price{margin-top:12px;color:var(--gold);font-weight:900;font-size:18px}
+.note{font-size:11px;color:#9298a2;margin-top:18px}
+.about{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center;background:linear-gradient(130deg,#1c1e22,#111214);border:1px solid var(--line);border-radius:26px;padding:30px}
+.about p{color:var(--muted);margin-top:12px}
+.info{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:20px}
+.info div{background:var(--panel2);padding:15px;border-radius:14px}
+.info b{display:block;color:var(--gold);font-size:12px;margin-bottom:5px}
+.info span{font-size:13px;color:#eee}
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.contact-card{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:24px}
+.contact-card p{color:var(--muted);margin:8px 0 18px}
+footer{border-top:1px solid var(--line);padding:26px 20px;text-align:center;color:#969ba4;font-size:12px}
+.disclaimer{max-width:1180px;margin:0 auto 22px;padding:0 22px;color:#aeb3bb;font-size:11px}
+@media(max-width:900px){.menu-grid{grid-template-columns:repeat(2,1fr)}.hero{grid-template-columns:1fr;padding-top:48px}.hero-photo{min-height:300px}.hero-photo img{min-height:300px}}
+@media(max-width:600px){nav{gap:12px;font-size:12px}.brand{font-size:16px}.nav{padding:12px 15px}.hero{padding:42px 17px 30px;gap:25px}h1{font-size:46px}.hero p{font-size:15px}.section{padding:38px 17px}.section-head{display:block}.section-head p{margin-top:10px}.menu-grid{gap:11px}.card img{height:145px}.card-body{padding:12px}.card h3{font-size:14px}.card p{font-size:11px}.price{font-size:16px}.about,.contact{grid-template-columns:1fr}.about{padding:21px}.info{grid-template-columns:1fr}.hero-photo,.hero-photo img{min-height:260px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="nav">
+  <a class="brand" href="#">UNIQUE <span>FLAVOURS</span></a>
+  <nav><a href="#menu">Menu</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+ </div>
+</header>
+
+<main>
+<section class="hero">
+ <div>
+  <div class="eyebrow">Serving Rice Bowl Since 2023</div>
+  <h1>Big Taste.<br><span>Unique Flavours.</span></h1>
+  <p>Discover flavour-packed rice bowls, crispy favourites and delicious platters from Unique Flavours, Mirpur 1.</p>
+  <div class="actions">
+   <a class="btn" href="#menu">Explore Menu</a>
+   <a class="btn secondary" href="https://www.facebook.com/share/1F9RhgTbo2/" target="_blank" rel="noopener">Visit Facebook Page</a>
+  </div>
+ </div>
+ <div class="hero-photo">
+  <img src="https://images.deliveryhero.io/image/global-menu-service/FP_BD/vendor/g7t7/product/9beccf5f-79a3-4c8a-8e54-10bec80132de.jpg" alt="Unique Flavours platter">
+  <div class="photo-tag">A little something for every craving</div>
+ </div>
+</section>
+
+<section class="section" id="menu">
+ <div class="section-head">
+  <div><div class="eyebrow">Fresh picks</div><h2>Explore Our Menu</h2></div>
+  <p>Find your favourite rice bowl, wings or platter. Menu and prices should be confirmed with the Mirpur 1 branch before publishing.</p>
+ </div>
+ <div class="filters">
+  <button class="filter active" data-filter="all">All Items</button>
+  <button class="filter" data-filter="rice">Rice Bowls</button>
+  <button class="filter" data-filter="platter">Platters</button>
+  <button class="filter" data-filter="wings">Wings</button>
+ </div>
+ <div class="menu-grid">
+  <article class="card" data-category="rice">
+   <img src="https://images.deliveryhero.io/image/global-menu-service/FP_BD/vendor/g7t7/product/9130510/1ea122ef-1832-4cf4-9310-0c5aa45be33c.jpg" alt="Manchurian Rice Bowl" loading="lazy">
+   <div class="card-body"><h3>Manchurian Rice Bowl</h3><p>Fried rice topped with saucy Manchurian chicken.</p><div class="price">৳149*</div></div>
+  </article>
+  <article class="card" data-category="rice">
+   <img src="https://images.deliveryhero.io/image/global-menu-service/FP_BD/vendor/g7t7/product/9130528/4c0ab83b-5dea-44fb-9832-ef40e662fc71.jpg" alt="Hot Chicken Rice Bowl" loading="lazy">
+   <div class="card-body"><h3>Hot Chicken Rice Bowl</h3><p>Rice bowl with spicy chicken and a bold flavour.</p><div class="price">৳139*</div></div>
+  </article>
+  <article class="card" data-category="platter">
+   <img src="https://images.deliveryhero.io/image/global-menu-service/FP_BD/vendor/g7t7/product/9beccf5f-79a3-4c8a-8e54-10bec80132de.jpg" alt="Jhakanaka Platter" loading="lazy">
+   <div class="card-body"><h3>Jhakanaka Platter</h3><p>A loaded platter with rice and assorted favourites.</p><div class="price">৳229*</div></div>
+  </article>
+  <article class="card" data-category="rice wings">
+   <img src="https://images.deliveryhero.io/image/global-menu-service/FP_BD/vendor/g7t7/product/9130537/85b2b5b9-a24b-4ba1-bc39-f2eb86a97435.jpg" alt="BBQ Wings Rice Bowl" loading="lazy">
+   <div class="card-body"><h3>BBQ Wings Rice Bowl</h3><p>Rice served with BBQ wings and sauce.</p><div class="price">৳169*</div></div>
+  </article>
+ </div>
+ <div class="note">*Displayed prices are reference prices from an online menu and may change. Confirm all prices, item names and availability with the restaurant. More menu items can be added after confirmation.</div>
+</section>
+
+<section class="section" id="about">
+ <div class="about">
+  <div><div class="eyebrow">Our story</div><h2>Food Will Never Break Your Heart.</h2><p>Unique Flavours brings together satisfying rice bowls, tasty sides and shareable platters. Visit the Mirpur 1 branch or contact the team for the latest menu and availability.</p></div>
+  <div class="info">
+   <div><b>LOCATION</b><span>Shop 285/286, Shadhin Bangla Super Market, Mirpur 1, Dhaka</span></div>
+   <div><b>PHONE</b><span>01756-826903</span></div>
+   <div><b>FOLLOW</b><span>Facebook: Unique Flavours</span></div>
+  </div>
+ </div>
+</section>
+
+<section class="section" id="contact">
+ <div class="section-head"><div><div class="eyebrow">Get in touch</div><h2>Visit or Contact Us</h2></div></div>
+ <div class="contact">
+  <div class="contact-card"><h3>Mirpur 1 Branch</h3><p>Shop 285/286, Shadhin Bangla Super Market, Mirpur Main Road, Dhaka.</p><a class="btn" href="https://www.google.com/maps/search/?api=1&query=Shop+285%2F286+Shadhin+Bangla+Super+Market+Mirpur+1+Dhaka" target="_blank" rel="noopener">Open Map</a></div>
+  <div class="contact-card"><h3>Connect with Unique Flavours</h3><p>For updated menu, offers and order enquiries, visit the restaurant's Facebook page or call the branch.</p><div class="actions"><a class="btn" href="tel:+8801756826903">Call Branch</a><a class="btn secondary" href="https://www.facebook.com/share/1F9RhgTbo2/" target="_blank" rel="noopener">Facebook</a></div></div>
+ </div>
+</section>
+<div class="disclaimer">Unofficial concept demo created for presentation purposes. Food photos are displayed from the restaurant's Foodpanda menu listing with the owner's stated permission. This demo is not an ordering or payment system. Confirm image-use permission, menu details, prices, phone number and business information before public launch.</div>
+</main>
+<footer>© 2026 Unique Flavours · Mirpur 1 · Concept Demo</footer>
+<script>
+const buttons=[...document.querySelectorAll('.filter')];
+const cards=[...document.querySelectorAll('.card')];
+buttons.forEach(button=>button.addEventListener('click',()=>{
+ buttons.forEach(b=>b.classList.remove('active'));
+ button.classList.add('active');
+ const filter=button.dataset.filter;
+ cards.forEach(card=>{
+  const categories=card.dataset.category.split(' ');
+  card.style.display=(filter==='all'||categories.includes(filter))?'':'none';
+ });
+}));
+</script>
+</body>
+</html>
