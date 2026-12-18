@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#111111">
+<title>Unique Flavours | Mirpur 1 — Concept Demo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#101010;--panel:#191919;--panel2:#222;--orange:#ff7a1a;--gold:#ffb15c;--white:#fff;--muted:#aaa;--line:#ffffff18}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--white);font-family:'DM Sans',sans-serif;line-height:1.6}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer}
+.wrap{width:min(1160px,92%);margin:auto}
+.nav{height:78px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);position:relative;z-index:5;background:#101010ee;backdrop-filter:blur(12px)}
+.logo{font-weight:800;letter-spacing:.5px;font-size:1.12rem}.logo span{color:var(--orange)}
+.logo small{display:block;font-size:.62rem;letter-spacing:3px;color:var(--muted);font-weight:600}
+.navlinks{display:flex;gap:30px;color:#ddd;font-size:.9rem}
+.navlinks a:hover{color:var(--orange)}
+.navbtn,.primary{background:var(--orange);color:#17100a;border:0;border-radius:999px;padding:12px 22px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:.2s}
+.navbtn:hover,.primary:hover{background:#ff9a4b;transform:translateY(-2px)}
+.menu-toggle{display:none;background:none;color:white;border:1px solid var(--line);border-radius:10px;padding:8px 12px}
+.hero{min-height:620px;display:grid;grid-template-columns:1.02fr .98fr;align-items:center;gap:38px;padding:65px 0 75px}
+.eyebrow{color:var(--gold);text-transform:uppercase;letter-spacing:3px;font-size:.76rem;font-weight:800}
+h1,h2,h3{font-family:'Playfair Display',serif;line-height:1.12}
+h1{font-size:clamp(3rem,6vw,5.5rem);margin:18px 0}
+h1 em{font-style:normal;color:var(--orange)}
+.hero p{color:#c1c1c1;max-width:510px;font-size:1.04rem}
+.hero-actions{display:flex;gap:13px;flex-wrap:wrap;margin-top:30px}
+.secondary{border:1px solid #ffffff55;padding:11px 22px;border-radius:999px;font-weight:700}
+.secondary:hover{border-color:var(--orange);color:var(--gold)}
+.hero-note{display:flex;gap:20px;margin-top:35px;color:#bbb;font-size:.82rem;flex-wrap:wrap}
+.hero-note b{color:white}
+.hero-art{height:470px;position:relative;border-radius:28px;overflow:hidden;background:linear-gradient(135deg,#3b1a0b,#141414 60%);border:1px solid #ffffff22}
+.hero-art img{width:100%;height:100%;object-fit:cover;opacity:.78}
+.hero-art:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#100b08aa,transparent 60%)}
+.float-card{position:absolute;z-index:2;bottom:24px;left:24px;background:#171717eF;border:1px solid #ffffff30;padding:16px 19px;border-radius:16px}
+.float-card strong{display:block;color:var(--gold);font-size:1.1rem}
+.float-card span{font-size:.8rem;color:#ddd}
+.stamp{position:absolute;z-index:2;right:22px;top:22px;border-radius:50%;width:105px;height:105px;background:var(--orange);color:#1b1008;display:grid;place-items:center;text-align:center;font-weight:900;font-size:.78rem;transform:rotate(9deg);line-height:1.2}
+.section{padding:78px 0}
+.section-head{text-align:center;max-width:620px;margin:0 auto 34px}
+.section-head h2{font-size:clamp(2.1rem,4vw,3.2rem);margin:12px 0}
+.section-head p{color:var(--muted)}
+.categories{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:28px 0 32px}
+.cat{border:1px solid #ffffff2b;background:transparent;color:#ddd;padding:9px 17px;border-radius:99px}
+.cat.active,.cat:hover{background:var(--orange);color:#17100a;border-color:var(--orange);font-weight:800}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.food{background:var(--panel);border:1px solid var(--line);border-radius:19px;overflow:hidden;transition:.25s}
+.food:hover{transform:translateY(-6px);border-color:#ff7a1a88}
+.food img{width:100%;height:205px;object-fit:cover;display:block}
+.food-body{padding:18px}
+.food-top{display:flex;justify-content:space-between;gap:12px;align-items:start}
+.food h3{font-size:1.22rem}
+.price{color:var(--gold);font-weight:800;white-space:nowrap}
+.food p{color:var(--muted);font-size:.88rem;margin-top:9px}
+.tag{display:inline-block;margin-top:13px;font-size:.68rem;color:#ffbd85;background:#ff7a1a18;border:1px solid #ff7a1a44;padding:4px 9px;border-radius:30px}
+.notice{text-align:center;color:#aaa;font-size:.78rem;margin-top:20px}
+.about{display:grid;grid-template-columns:1fr 1fr;gap:45px;align-items:center}
+.about-img{height:390px;border-radius:24px;overflow:hidden}
+.about-img img{width:100%;height:100%;object-fit:cover}
+.about h2{font-size:clamp(2.2rem,4vw,3.4rem);margin:13px 0 18px}
+.about p{color:#bbb;margin-bottom:15px}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:26px}
+.feature{background:var(--panel);padding:17px;border-radius:14px;border:1px solid var(--line)}
+.feature b{display:block;color:var(--gold);font-size:1.15rem}.feature span{font-size:.78rem;color:#aaa}
+.cta{background:linear-gradient(120deg,#a8430d,#ff7a1a);color:#160d08;border-radius:25px;padding:44px;display:flex;align-items:center;justify-content:space-between;gap:25px}
+.cta h2{font-size:clamp(1.8rem,4vw,2.7rem);max-width:570px}
+.cta p{margin-top:8px;color:#3a1b0b}
+.cta .primary{background:#17110d;color:white;white-space:nowrap}
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.contact-card{background:var(--panel);border:1px solid var(--line);padding:25px;border-radius:18px}
+.contact-card h3{font-size:1.4rem;margin-bottom:12px}
+.contact-card p{color:#bbb;font-size:.93rem}
+.contact-card a{color:var(--gold);font-weight:700}
+.footer{border-top:1px solid var(--line);padding:27px 0;color:#888;font-size:.8rem;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+.footer b{color:#ddd}
+.demo-label{position:fixed;right:12px;bottom:12px;z-index:20;background:#ff7a1a;color:#1b1008;padding:8px 12px;border-radius:8px;font-size:.7rem;font-weight:900;box-shadow:0 5px 25px #0008}
+@media(max-width:800px){.navlinks{display:none;position:absolute;top:77px;left:0;right:0;background:#171717;padding:22px;flex-direction:column;gap:18px}.navlinks.open{display:flex}.menu-toggle{display:block}.navbtn{display:none}.hero{grid-template-columns:1fr;padding-top:48px}.hero-art{height:360px}.grid{grid-template-columns:repeat(2,1fr)}.about{grid-template-columns:1fr}.about-img{height:300px}.cta{align-items:flex-start;flex-direction:column}.contact{grid-template-columns:1fr}}
+@media(max-width:520px){.grid{grid-template-columns:1fr}.food img{height:220px}.hero-art{height:310px}.features{grid-template-columns:1fr}.section{padding:58px 0}.cta{padding:30px 24px}.hero-note{gap:12px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="nav">
+  <a class="logo" href="#home">UNIQUE <span>FLAVOURS</span><small>MIRPUR 1 · CONCEPT WEBSITE</small></a>
+  <nav class="navlinks" id="navlinks"><a href="#home">Home</a><a href="#menu">Our Menu</a><a href="#about">About</a><a href="#contact">Find Us</a></nav>
+  <a class="navbtn" href="https://www.facebook.com/share/1F9RhgTbo2/" target="_blank" rel="noopener">Contact Us ↗</a>
+  <button class="menu-toggle" id="toggle" aria-label="Open menu">☰</button>
+</header>
+<main>
+<section class="hero" id="home">
+  <div>
+    <div class="eyebrow">A little spice. A lot of flavour.</div>
+    <h1>Good food.<br><em>Great mood.</em></h1>
+    <p>Discover flavour-packed rice bowls, satisfying meatboxes and delicious bites at Unique Flavours, Mirpur 1.</p>
+    <div class="hero-actions"><a class="primary" href="#menu">Explore Menu <span>→</span></a><a class="secondary" href="#contact">Visit Our Location</a></div>
+    <div class="hero-note"><span>✦ <b>Made for food lovers</b></span><span>✦ <b>Mirpur 1, Dhaka</b></span></div>
+  </div>
+  <div class="hero-art">
+    <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=1200&q=85" alt="Colourful freshly prepared food bowl">
+    <div class="stamp">BIG<br>FLAVOUR<br>ENERGY</div>
+    <div class="float-card"><strong>FLAVOUR YOU'LL REMEMBER</strong><span>Explore the menu and find your favourite.</span></div>
+  </div>
+</section>
+
+<section class="section" id="menu">
+  <div class="section-head"><div class="eyebrow">Made to satisfy</div><h2>Explore Our Menu</h2><p>From flavourful rice bowls to loaded meatboxes, find something to make your day tastier.</p></div>
+  <div class="categories" id="categories">
+    <button class="cat active" data-filter="all">All Items</button><button class="cat" data-filter="rice">Rice Bowls</button><button class="cat" data-filter="meat">Meatbox</button><button class="cat" data-filter="noodles">Noodles</button><button class="cat" data-filter="sides">Sides & Bites</button>
+  </div>
+  <div class="grid" id="foodGrid">
+    <article class="food" data-category="rice"><img src="https://images.unsplash.com/photo-1512058564366-18510be2db19?auto=format&fit=crop&w=900&q=85" alt="Rice bowl"><div class="food-body"><div class="food-top"><h3>Chicken Chili Rice Bowl</h3><span class="price">৳129*</span></div><p>A satisfying rice bowl with a spicy chicken-inspired flavour.</p><span class="tag">CUSTOMER FAVOURITE</span></div></article>
+    <article class="food" data-category="rice"><img src="https://images.unsplash.com/photo-1569718212165-3a8278d5f624?auto=format&fit=crop&w=900&q=85" alt="Noodle and chicken bowl"><div class="food-body"><div class="food-top"><h3>Manchurian Rice Bowl</h3><span class="price">৳139*</span></div><p>A flavourful bowl inspired by a classic Manchurian taste.</p><span class="tag">RICE BOWL</span></div></article>
+    <article class="food" data-category="rice"><img src="https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?auto=format&fit=crop&w=900&q=85" alt="Grilled chicken with rice"><div class="food-body"><div class="food-top"><h3>BBQ Chicken Rice Bowl</h3><span class="price">৳175*</span></div><p>BBQ-style chicken served with a hearty rice base.</p><span class="tag">BBQ SERIES</span></div></article>
+    <article class="food" data-category="meat"><img src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=900&q=85" alt="Meat and side dish"><div class="food-body"><div class="food-top"><h3>Signature Meatbox</h3><span class="price">৳129*</span></div><p>A loaded meal-box concept for a seriously satisfying bite.</p><span class="tag">MEATBOX</span></div></article>
+    <article class="food" data-category="noodles"><img src="https://images.unsplash.com/photo-1569718212165-3a8278d5f624?auto=format&fit=crop&w=900&q=85" alt="Noodles"><div class="food-body"><div class="food-top"><h3>Chicken Chowmein</h3><span class="price">Ask us</span></div><p>Wok-inspired noodles for anyone craving a savoury classic.</p><span class="tag">NOODLES</span></div></article>
+    <article class="food" data-category="sides"><img src="https://images.unsplash.com/photo-1527477396000-e27163b481c2?auto=format&fit=crop&w=900&q=85" alt="Chicken wings"><div class="food-body"><div class="food-top"><h3>BBQ Wings</h3><span class="price">Ask us</span></div><p>A tasty side to share—or keep all to yourself.</p><span class="tag">SIDES & BITES</span></div></article>
+  </div>
+  <p class="notice">*Demo prices are indicative examples based on online menu listings. Please confirm all items and prices with the Mirpur 1 branch before publishing.</p>
+</section>
+
+<section class="section" id="about">
+ <div class="about">
+  <div class="about-img"><img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=1100&q=85" alt="Food being prepared and served"></div>
+  <div><div class="eyebrow">The flavour experience</div><h2>Every bite tells a story.</h2><p>Welcome to a place for bold flavours and satisfying meals. Whether you're in the mood for a rice bowl, a meatbox or a quick bite, explore the menu and discover your next favourite.</p><p>This sample page is a concept presentation for the Unique Flavours Mirpur 1 branch. The restaurant can update the menu, photos, offers and contact details before launch.</p>
+   <div class="features"><div class="feature"><b>Rice Bowls</b><span>Flavour-packed meals</span></div><div class="feature"><b>Meatboxes</b><span>Loaded meal options</span></div><div class="feature"><b>More Bites</b><span>Explore the menu</span></div></div>
+  </div>
+ </div>
+</section>
+
+<section class="section">
+ <div class="cta"><div><h2>Your next favourite meal is waiting.</h2><p>Check the latest menu and contact the Mirpur 1 branch.</p></div><a class="primary" href="https://www.facebook.com/share/1F9RhgTbo2/" target="_blank" rel="noopener">Visit Facebook Page ↗</a></div>
+</section>
+
+<section class="section" id="contact">
+ <div class="section-head"><div class="eyebrow">Come say hello</div><h2>Find Unique Flavours</h2><p>Visit the Mirpur 1 branch or reach out through the business's Facebook page.</p></div>
+ <div class="contact">
+  <div class="contact-card"><h3>📍 Our Location</h3><p>Shop 285/286, Shadhin Bangla Super Market,<br>Mirpur Main Road, Mirpur 1, Dhaka, Bangladesh</p><p style="margin-top:14px"><a href="https://www.google.com/maps/search/?api=1&query=Unique+Flavours+Shop+285+286+Shadhin+Bangla+Super+Market+Mirpur+1+Dhaka" target="_blank" rel="noopener">Open in Google Maps ↗</a></p></div>
+  <div class="contact-card"><h3>💬 Get in Touch</h3><p>For current menu, opening hours and order enquiries, please contact the branch through its Facebook page.</p><p style="margin-top:14px"><a href="https://www.facebook.com/share/1F9RhgTbo2/" target="_blank" rel="noopener">Open Facebook Page ↗</a></p></div>
+ </div>
+</section>
+</main>
+<footer class="footer"><span>© 2026 <b>Unique Flavours — Mirpur 1</b> · Concept demo</span><span>Designed as an unofficial website preview</span></footer>
+</div>
+<div class="demo-label">UNOFFICIAL CONCEPT DEMO</div>
+<script>
+const toggle=document.getElementById('toggle'),nav=document.getElementById('navlinks');
+toggle.addEventListener('click',()=>nav.classList.toggle('open'));
+nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>nav.classList.remove('open')));
+document.querySelectorAll('.cat').forEach(btn=>btn.addEventListener('click',()=>{
+ document.querySelectorAll('.cat').forEach(b=>b.classList.remove('active'));btn.classList.add('active');
+ const f=btn.dataset.filter;document.querySelectorAll('.food').forEach(card=>card.style.display=(f==='all'||card.dataset.category===f)?'':'none');
+}));
+</script>
+</body>
+</html>
